@@ -55,9 +55,10 @@ We are looking into the possibility to get stops based on their name.
 * `total_stops` (int): The total number of stops a line makes.
 
 #### Examples
-* `http://18.216.203.6:5000/get-stops?town=amsterdam` to get all stops in Amsterdam.
-* `http://18.216.203.6:5000/get-stops?town=amsterdam,weesp,diemen` to get all stops in Amsterdam, Weesp and Diemen.
-* `http://18.216.203.6:5000/get-stops?town=amsterdam&wheelchair=true` to get all stops in Amsterdam that are wheelchair accessible.
+* `http://18.216.203.6:5000/get-lines?operator=GVB` to get all lines operated by GVB.
+* `http://18.216.203.6:5000/get-lines?operator=GVB&transport_type=BUS,TRAM` to get all bus and tram lines operated by GVB.
+* `http://18.216.203.6:5000/get-lines?public_id=22` to get all lines with public ID '22'.
+* `http://18.216.203.6:5000/get-lines?public_id=22&operator=GVB` to get all lines with public ID '22' operated by GVB.
 
 ### Returns
 A list containing one or more lines.
@@ -80,3 +81,38 @@ A list containing one or more lines.
 
 ### Further Improvements
 We are looking into the possibility to get lines based on their name and destination name.
+
+## `get-line-info`
+
+### Parameters
+* `internal_id` (string): The ID the operator uses for a line.
+
+#### Examples
+* `http://18.216.203.6:5000/get-line_info?internal_id=22` to get all stop codes of the stops the line with internal ID '22' passes.
+
+### Returns
+An object containing one the stops a line passes.
+
+#### Example output
+```json
+{
+    "line_id": 7911,
+    "stops": [
+        "49590020",
+        "49610015",
+        "49610021",
+        "49610050",
+        "49580020",
+        "49590010",
+        "49610060",
+        "49610080"
+    ]
+}
+```
+
+### Further Improvements
+A lot... We are working on being able to get the stops for multiple lines at once. We also want to make it possible to get the line info based on other parameters, for example the operator and the public ID.
+
+##`get-districts`
+
+Get a `geojson`-object containing all districts in Amsterdam.
