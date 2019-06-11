@@ -113,6 +113,6 @@ An object containing one the stops a line passes.
 ### Further Improvements
 A lot... We are working on being able to get the stops for multiple lines at once. We also want to make it possible to get the line info based on other parameters, for example the operator and the public ID.
 
-##`get-districts`
+## `get-districts`
 
 Get a `geojson`-object containing all districts in Amsterdam.
