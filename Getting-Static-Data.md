@@ -37,7 +37,7 @@ A list containing one or more stops.
             "visual": 1
         },
         "lat": "52.36133",
-        "name": "Muiderpoortstation"
+        "name": "Muiderpoortstation",
         "district": "Oost"
     }
 ]
