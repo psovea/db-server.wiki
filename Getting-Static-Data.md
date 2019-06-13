@@ -11,6 +11,7 @@ The endpoints are accessible through `http://18.216.203.6:5000`. The possible en
 * `lat` (string): The latitude of a stop. Multiple latitudes are comma-separated.
 * `lon` (string): The longitude of a stop. Multiple longitudes are comma-separated.
 * `town` (string): The town in which a stop is located. Multiple cities are comma-separated.
+* `district` (string): The district (stadsdeel) in which a stop is located. Multiple cities are comma-separated. Not every town is part of a district.
 * `area_code` (string): The area code of a stop. Multiple area codes are comma-separated (NB not every stop has an area code!).
 * `wheelchair` (boolean): Whether the stop(s) is/are wheelchair accessible.
 * `visual` (boolean): Whether the stop(s) is/are visually accessible.
@@ -37,6 +38,7 @@ A list containing one or more stops.
         },
         "lat": "52.36133",
         "name": "Muiderpoortstation"
+        "district": "Oost"
     }
 ]
 ```
