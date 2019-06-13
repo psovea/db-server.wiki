@@ -85,6 +85,7 @@ A list containing one or more lines.
 We are looking into the possibility to get lines based on their name and destination name.
 
 ## `get-line-info`
+NOTE: This endpoint has changes, the documentation in not updated yet (soon...)
 
 ### Parameters
 * `internal_id` (string): The ID the operator uses for a line.
