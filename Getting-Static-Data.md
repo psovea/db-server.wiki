@@ -37,7 +37,7 @@ A list containing one or more stops.
             "visual": 1
         },
         "lat": "52.36133",
-        "name": "Muiderpoortstation",
+        "stop_name": "Muiderpoortstation",
         "district": "Oost"
     }
 ]
@@ -70,7 +70,7 @@ A list containing one or more lines.
 [
     {
         "public_id": "22",
-        "name": "Station Sloterdijk - Muiderpoortstation",
+        "line_name": "Station Sloterdijk - Muiderpoortstation",
         "internal_id": "22",
         "operator": "GVB",
         "transport_type": "BUS",
@@ -85,13 +85,15 @@ A list containing one or more lines.
 We are looking into the possibility to get lines based on their name and destination name.
 
 ## `get-line-info`
-NOTE: This endpoint has changes, the documentation in not updated yet (soon...)
 
 ### Parameters
-* `internal_id` (string): The ID the operator uses for a line.
+* `internal_id` (string): The ID the operator uses for a line. Multiple ID's are separated by comma's.
+* `operator` (string): The operator of the line(s). Multiple operators are separated by comma's.
+* `direction` (string): The direction of a line. `1` means the line goes into the direction of its given name, `2` means it goes the other way.
 
 #### Examples
-* `http://18.216.203.6:5000/get-line_info?internal_id=22` to get all stop codes of the stops the line with internal ID '22' passes.
+* `http://18.216.203.6:5000/get-line_info?internal_id=22` to get a list of all stops the line with internal ID '22' passes.
+* `http://18.216.203.6:5000/get-line_info?operator=GVB&direction=1` to get a list of all stops from the GVB in direction following the name of the line.
 
 ### Returns
 An object containing one the stops a line passes.
