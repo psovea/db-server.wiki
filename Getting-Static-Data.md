@@ -25,19 +25,20 @@ The endpoints are accessible through `http://18.216.203.6:5000`. The possible en
 A list containing one or more stops.
 
 #### Example output
+`http://18.216.203.6:5000/get-stops?stop_code=30000001`
 ```json
 [
     {
-        "town": "Amsterdam",
-        "stop_code": 30000001,
+        "stop_code": "30000001",
+        "lat": "52.36133",
         "lon": "4.9328747",
+        "name": "Muiderpoortstation",
+        "town": "Amsterdam",
         "area_code": "00001",
         "access": {
-            "wheelchair": 1,
+            "wheelchair": 0,
             "visual": 1
         },
-        "lat": "52.36133",
-        "stop_name": "Muiderpoortstation",
         "district": "Oost"
     }
 ]
@@ -66,17 +67,18 @@ We are looking into the possibility to get stops based on their name.
 A list containing one or more lines.
 
 #### Example output
+`http://18.216.203.6:5000/get-lines?operator=GVB&internal_id=22`
 ```json
 [
     {
+        "direction": 1,
         "public_id": "22",
-        "line_name": "Station Sloterdijk - Muiderpoortstation",
         "internal_id": "22",
+        "num_stops": 24,
         "operator": "GVB",
         "transport_type": "BUS",
-        "destination_name": "Muiderpoortstation",
-        "total_stops": 24,
-        "direction_name": 1
+        "destination": "Muiderpoortstation",
+        "line_name": "Station Sloterdijk - Muiderpoortstation"
     }
 ]
 ```
@@ -96,23 +98,155 @@ We are looking into the possibility to get lines based on their name and destina
 * `http://18.216.203.6:5000/get-line_info?operator=GVB&direction=1` to get a list of all stops from the GVB in direction following the name of the line.
 
 ### Returns
-An object containing one the stops a line passes.
+An list containing lists of stops the requested lines passes.
 
 #### Example output
+`http://18.216.203.6:5000/get-line_info?operator=GVB&internal_id=22`
 ```json
-{
-    "line_id": 7911,
-    "stops": [
-        "49590020",
-        "49610015",
-        "49610021",
-        "49610050",
-        "49580020",
-        "49590010",
-        "49610060",
-        "49610080"
+[
+    [
+        {
+            "direction": 1,
+            "stop_name": "Station Sloterdijk",
+            "order_number": 1,
+            "stop_code": "30002367",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Amsterdam, La Guardiaweg",
+            "order_number": 2,
+            "stop_code": "30002273",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Kabelweg",
+            "order_number": 3,
+            "stop_code": "30002065",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Contactweg",
+            "order_number": 4,
+            "stop_code": "30002259",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Spaarndammerdijk",
+            "order_number": 5,
+            "stop_code": "30002061",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Zaanstraat",
+            "order_number": 6,
+            "stop_code": "30002099",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Spaarndammerstraat",
+            "order_number": 7,
+            "stop_code": "30002170",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Assendelftstraat",
+            "order_number": 8,
+            "stop_code": "30002107",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Nassauplein",
+            "order_number": 9,
+            "stop_code": "30002111",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Haarlemmerplein",
+            "order_number": 10,
+            "stop_code": "30002113",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Buiten Oranjestraat",
+            "order_number": 11,
+            "stop_code": "30005079",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Buiten Brouwersstraat",
+            "order_number": 12,
+            "stop_code": "30005081",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Centraal Station",
+            "order_number": 13,
+            "stop_code": "57005040",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Prins Hendrikkade",
+            "order_number": 14,
+            "stop_code": "30008031",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Kadijksplein",
+            "order_number": 15,
+            "stop_code": "30008027",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Het Funen",
+            "order_number": 19,
+            "stop_code": "30008183",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Veelaan",
+            "order_number": 20,
+            "stop_code": "30008059",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Javaplein",
+            "order_number": 21,
+            "stop_code": "30008113",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Molukkenstraat",
+            "order_number": 22,
+            "stop_code": "30008129",
+            "internal_id": "22"
+        },
+        {
+            "direction": 1,
+            "stop_name": "Muiderpoortstation",
+            "order_number": 23,
+            "stop_code": "30000001",
+            "internal_id": "22"
+        }
     ]
-}
+]
 ```
 
 ### Further Improvements
