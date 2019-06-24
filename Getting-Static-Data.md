@@ -32,7 +32,7 @@ A list containing one or more stops.
         "stop_code": "30000001",
         "lat": "52.36133",
         "lon": "4.9328747",
-        "name": "Muiderpoortstation",
+        "stop_name": "Muiderpoortstation",
         "town": "Amsterdam",
         "area_code": "00001",
         "access": {
@@ -248,9 +248,6 @@ An list containing lists of stops the requested lines passes.
     ]
 ]
 ```
-
-### Further Improvements
-A lot... We are working on being able to get the stops for multiple lines at once. We also want to make it possible to get the line info based on other parameters, for example the operator and the public ID.
 
 ## `get-districts`
 
