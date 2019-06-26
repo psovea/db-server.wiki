@@ -1,5 +1,5 @@
 We've created several endpoints that allow retrieving static data from the MySQL database, for example to use it in the front-end.
-The endpoints are accessible through `http://18.216.203.6:5000`. The possible endpoints are:
+The endpoints are accessible through `http://18.224.29.151:5000`. The possible endpoints are:
 * `get-stops`, to get a list of one or more stops and their information.
 * `get-lines`, to get information about one or more lines.
 * `get-line-stops`, to get a list of stops a line passes through.
@@ -17,15 +17,15 @@ The endpoints are accessible through `http://18.216.203.6:5000`. The possible en
 * `visual` (boolean): Whether the stop(s) is/are visually accessible.
 
 #### Examples
-* `http://18.216.203.6:5000/get-stops?town=amsterdam` to get all stops in Amsterdam.
-* `http://18.216.203.6:5000/get-stops?town=amsterdam,weesp,diemen` to get all stops in Amsterdam, Weesp and Diemen.
-* `http://18.216.203.6:5000/get-stops?town=amsterdam&wheelchair=true` to get all stops in Amsterdam that are wheelchair accessible.
+* `http://18.224.29.151:5000/get-stops?town=amsterdam` to get all stops in Amsterdam.
+* `http://18.224.29.151:5000/get-stops?town=amsterdam,weesp,diemen` to get all stops in Amsterdam, Weesp and Diemen.
+* `http://18.224.29.151:5000/get-stops?town=amsterdam&wheelchair=true` to get all stops in Amsterdam that are wheelchair accessible.
 
 ### Returns
 A list containing one or more stops.
 
 #### Example output
-`http://18.216.203.6:5000/get-stops?stop_code=30000001`
+`http://18.224.29.151:5000/get-stops?stop_code=30000001`
 ```json
 [
     {
@@ -58,16 +58,16 @@ We are looking into the possibility to get stops based on their name.
 * `total_stops` (int): The total number of stops a line makes.
 
 #### Examples
-* `http://18.216.203.6:5000/get-lines?operator=GVB` to get all lines operated by GVB.
-* `http://18.216.203.6:5000/get-lines?operator=GVB&transport_type=BUS,TRAM` to get all bus and tram lines operated by GVB.
-* `http://18.216.203.6:5000/get-lines?public_id=22` to get all lines with public ID '22'.
-* `http://18.216.203.6:5000/get-lines?public_id=22&operator=GVB` to get all lines with public ID '22' operated by GVB.
+* `http://18.224.29.151:5000/get-lines?operator=GVB` to get all lines operated by GVB.
+* `http://18.224.29.151:5000/get-lines?operator=GVB&transport_type=BUS,TRAM` to get all bus and tram lines operated by GVB.
+* `http://18.224.29.151:5000/get-lines?public_id=22` to get all lines with public ID '22'.
+* `http://18.224.29.151:5000/get-lines?public_id=22&operator=GVB` to get all lines with public ID '22' operated by GVB.
 
 ### Returns
 A list containing one or more lines.
 
 #### Example output
-`http://18.216.203.6:5000/get-lines?operator=GVB&internal_id=22`
+`http://18.224.29.151:5000/get-lines?operator=GVB&internal_id=22`
 ```json
 [
     {
@@ -94,14 +94,14 @@ We are looking into the possibility to get lines based on their name and destina
 * `direction` (string): The direction of a line. `1` means the line goes into the direction of its given name, `2` means it goes the other way.
 
 #### Examples
-* `http://18.216.203.6:5000/get-line_info?internal_id=22` to get a list of all stops the line with internal ID '22' passes.
-* `http://18.216.203.6:5000/get-line_info?operator=GVB&direction=1` to get a list of all stops from the GVB in direction following the name of the line.
+* `http://18.224.29.151:5000/get-line_info?internal_id=22` to get a list of all stops the line with internal ID '22' passes.
+* `http://18.224.29.151:5000/get-line_info?operator=GVB&direction=1` to get a list of all stops from the GVB in direction following the name of the line.
 
 ### Returns
 An list containing lists of stops the requested lines passes.
 
 #### Example output
-`http://18.216.203.6:5000/get-line_info?operator=GVB&internal_id=22`
+`http://18.224.29.151:5000/get-line_info?operator=GVB&internal_id=22`
 ```json
 [
     [
